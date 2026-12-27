@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
+  <defs>
+    <style>
+      .title { font: 700 28px Arial, 'Microsoft YaHei', sans-serif; fill: #172033; }
+      .label { font: 600 17px Arial, 'Microsoft YaHei', sans-serif; fill: #172033; }
+      .small { font: 14px Arial, 'Microsoft YaHei', sans-serif; fill: #536078; }
+      .box { stroke-width: 1.5; rx: 14; ry: 14; }
+      .arrow { stroke: #61708a; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+      .dash { stroke-dasharray: 7 6; }
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#61708a"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="700" fill="#f7f9fc"/>
+  <text x="50" y="52" class="title">Multi-Asset Trading System · Sanitized Architecture</text>
+  <text x="50" y="80" class="small">Documentation-only case study · no credentials, accounts, raw data or executable trading code</text>
+
+  <rect x="50" y="125" width="210" height="92" class="box" fill="#e8f0fe" stroke="#7aa2e8"/>
+  <text x="155" y="160" text-anchor="middle" class="label">Historical SQLite</text>
+  <text x="155" y="187" text-anchor="middle" class="small">1m bars · funding · LSR</text>
+
+  <rect x="50" y="255" width="210" height="92" class="box" fill="#e8f0fe" stroke="#7aa2e8"/>
+  <text x="155" y="290" text-anchor="middle" class="label">Public REST Poll</text>
+  <text x="155" y="317" text-anchor="middle" class="small">5s interval · latest 1m bars</text>
+
+  <rect x="340" y="190" width="210" height="105" class="box" fill="#eaf7f1" stroke="#69ac8e"/>
+  <text x="445" y="228" text-anchor="middle" class="label">Live Data Pipe</text>
+  <text x="445" y="255" text-anchor="middle" class="small">closed / partial bars</text>
+  <text x="445" y="278" text-anchor="middle" class="small">multi-timeframe OHLCV</text>
+
+  <rect x="630" y="190" width="205" height="105" class="box" fill="#fff4df" stroke="#d9a441"/>
+  <text x="732" y="228" text-anchor="middle" class="label">Signal Engine</text>
+  <text x="732" y="255" text-anchor="middle" class="small">R · filters · 4h grid</text>
+  <text x="732" y="278" text-anchor="middle" class="small">per-symbol config</text>
+
+  <rect x="910" y="190" width="235" height="105" class="box" fill="#fff0ed" stroke="#d98773"/>
+  <text x="1027" y="228" text-anchor="middle" class="label">Portfolio &amp; Risk</text>
+  <text x="1027" y="255" text-anchor="middle" class="small">sizing · exposure · cooldown</text>
+  <text x="1027" y="278" text-anchor="middle" class="small">drawdown circuit breaker</text>
+
+  <rect x="910" y="385" width="235" height="105" class="box" fill="#f1ebfb" stroke="#a58ad5"/>
+  <text x="1027" y="423" text-anchor="middle" class="label">Broker Adapter</text>
+  <text x="1027" y="450" text-anchor="middle" class="small">Paper · Testnet · Real adapter</text>
+  <text x="1027" y="473" text-anchor="middle" class="small">orders · cancel · position query</text>
+
+  <rect x="630" y="385" width="205" height="105" class="box" fill="#edf2f7" stroke="#8b99ad"/>
+  <text x="732" y="423" text-anchor="middle" class="label">State &amp; Audit</text>
+  <text x="732" y="450" text-anchor="middle" class="small">OID pending · positions</text>
+  <text x="732" y="473" text-anchor="middle" class="small">60s heartbeat · reconciliation</text>
+
+  <rect x="340" y="385" width="210" height="105" class="box" fill="#eaf6fa" stroke="#69a9bb"/>
+  <text x="445" y="423" text-anchor="middle" class="label">Read-only Monitor</text>
+  <text x="445" y="450" text-anchor="middle" class="small">health · state · equity</text>
+  <text x="445" y="473" text-anchor="middle" class="small">trades / logs summary</text>
+
+  <rect x="50" y="385" width="210" height="105" class="box" fill="#f0f1f5" stroke="#9198aa"/>
+  <text x="155" y="423" text-anchor="middle" class="label">Private Watchdog</text>
+  <text x="155" y="450" text-anchor="middle" class="small">heartbeat timeout · throttle</text>
+  <text x="155" y="473" text-anchor="middle" class="small">restart + alert · source excluded</text>
+
+  <path d="M260 171 L300 171 L300 225 L340 225" class="arrow"/>
+  <path d="M260 301 L300 301 L300 260 L340 260" class="arrow"/>
+  <path d="M550 242 L630 242" class="arrow"/>
+  <path d="M835 242 L910 242" class="arrow"/>
+  <path d="M1027 295 L1027 385" class="arrow"/>
+  <path d="M910 438 L835 438" class="arrow"/>
+  <path d="M630 438 L550 438" class="arrow"/>
+  <path d="M340 438 L260 438" class="arrow dash"/>
+  <path d="M260 465 L300 465 L300 520 L732 520 L732 490" class="arrow dash"/>
+
+  <rect x="50" y="585" width="1095" height="70" rx="12" fill="#ffffff" stroke="#d7deea"/>
+  <text x="75" y="615" class="label">Verified boundary</text>
+  <text x="75" y="642" class="small">REST polling and position reconciliation are implemented. WebSocket client and independent open-order reconciliation are not claimed.</text>
+</svg>

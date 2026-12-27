@@ -1,0 +1,36 @@
+# Secrets and credentials
+.env
+.env.*
+*secret*
+*credential*
+*key*.json
+API.txt
+
+# Private trading data
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+data/
+state/
+trades/
+output/
+outputs/
+
+# Runtime records
+*.log
+*.jsonl
+logs/
+log/
+
+# Python and local tooling
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
